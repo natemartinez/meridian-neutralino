@@ -1,12 +1,9 @@
 // extensions/meridian/keyStorage.test.js
-// Evidence for Security Checklist #1 + #2:
-//  - #1: The extension only enables OS-keychain storage when the
-//        --enable-encrypted-storage flag is passed (never silently claims
-//        encryption). `isEncryptedMode()` reflects the REAL state so the
-//        renderer can label the UI honestly.
-//  - #2: keyStorage holds NO plaintext key material — it only tracks the
-//        storage MODE. The API key never lives in this module or in
-//        localStorage (enforced at the useAppState layer).
+// Tests for API key storage mode tracking and localStorage hygiene:
+//  - `isEncryptedMode()` defaults to false and only turns on when
+//    `--enable-encrypted-storage` is passed to the extension.
+//  - `keyStorage` tracks only the storage mode and exports no key getters,
+//    setters, or plaintext key material.
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 

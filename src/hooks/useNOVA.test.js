@@ -606,11 +606,11 @@ describe('Integration: useAppState -> useNOVA -> API layer', () => {
   it('full flow: apiKey is preserved through the chain', () => {
     const result = simulateFullFlow(
       'deepseek-v4-flash',
-      'sk-real-deepseek-key-12345',
+      'mock-api-key-fixture',
       'focus'
     );
 
-    expect(result.bridgeParams.apiKey).toBe('sk-real-deepseek-key-12345');
+    expect(result.bridgeParams.apiKey).toBe('mock-api-key-fixture');
   });
 
   it('full flow: messages array is preserved', () => {
